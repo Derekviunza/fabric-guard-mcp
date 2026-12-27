@@ -1,0 +1,96 @@
+{
+  "policy_version": "1.0.0",
+  "sql_guard": {
+    "read_only": true,
+    "max_rows": 250,
+    "default_limit": 100,
+    "block_select_star_above_rows": 50000,
+    "block_unfiltered_scan_above_rows": 500000,
+    "block_cartesian_joins": true,
+    "blocked_keywords": [
+      "DROP",
+      "DELETE",
+      "UPDATE",
+      "INSERT",
+      "ALTER",
+      "TRUNCATE",
+      "MERGE",
+      "EXEC",
+      "EXECUTE",
+      "GRANT",
+      "REVOKE",
+      "CREATE",
+      "REPLACE",
+      "COPY",
+      "ATTACH",
+      "DETACH",
+      "PRAGMA",
+      "VACUUM",
+      "CALL"
+    ],
+    "allowed_schemas": [
+      "gold",
+      "silver",
+      "dbo",
+      "analytics"
+    ],
+    "blocked_tables": [
+      "raw_hr_payroll_export",
+      "temp_unmasked_dump"
+    ]
+  },
+  "pii_protection": {
+    "mode": "mask",
+    "mask_placeholder": "[REDACTED_PII]",
+    "partial_mask_patterns": [
+      "email",
+      "phone",
+      "mobile"
+    ],
+    "sensitive_column_patterns": [
+      "email",
+      "phone",
+      "mobile",
+      "ssn",
+      "national_id",
+      "passport",
+      "tax_id",
+      "kra_pin",
+      "dob",
+      "date_of_birth",
+      "birth_date",
+      "salary",
+      "bank_account",
+      "iban",
+      "credit_card",
+      "patient_name",
+      "full_name",
+      "home_address",
+      "street_address"
+    ]
+  },
+  "finops": {
+    "small_file_mb_threshold": 32.0,
+    "small_file_min_count": 25,
+    "small_file_ratio_threshold": 0.65,
+    "unvacuumed_gb_threshold": 10.0,
+    "unvacuumed_retention_days": 7,
+    "stale_table_days": 90,
+    "stale_table_min_gb": 5.0,
+    "runaway_view_row_threshold": 50000000,
+    "cartesian_compression_ratio_rows_per_mb": 2000000,
+    "capacity_underutilization_p95_pct": 35.0,
+    "capacity_idle_hours_per_day_threshold": 8.0,
+    "onelake_storage_usd_per_gb_month": 0.023,
+    "fabric_payg_hourly_usd_by_sku": {
+      "F2": 0.36,
+      "F4": 0.72,
+      "F8": 1.44,
+      "F16": 2.88,
+      "F32": 5.76,
+      "F64": 11.52,
+      "F128": 23.04,
+      "F256": 46.08
+    }
+  }
+}

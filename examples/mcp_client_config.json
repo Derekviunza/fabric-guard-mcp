@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "fabric-guard": {
+      "command": "python",
+      "args": [
+        "-m",
+        "fabric_guard",
+        "serve-mcp",
+        "--backend",
+        "demo",
+        "--policy",
+        "policies/default_policy.json",
+        "--audit-log",
+        "audit_logs/mcp_audit.jsonl"
+      ],
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}
